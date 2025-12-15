@@ -1,6 +1,7 @@
 """Pydantic models for HAR parser tool inputs and outputs."""
 
 from enum import Enum
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -100,12 +101,12 @@ class EntryDetails(BaseModel):
     server_ip: str | None = Field(default=None, description="Server IP address")
     # Request
     request_headers: dict[str, str]
-    request_cookies: list[dict[str, str]]
+    request_cookies: list[dict[str, Any]]
     request_body: str | None = Field(default=None, description="Request POST data")
     query_params: list[dict[str, str]]
     # Response
     response_headers: dict[str, str]
-    response_cookies: list[dict[str, str]]
+    response_cookies: list[dict[str, Any]]
     response_body: str = Field(description="Response body (formatted if JSON)")
     response_body_truncated: bool = Field(
         description="True if body was truncated for size"
